@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration - Academic Year 2026-27</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="page-shell">
+        <header class="hero">
+            <div class="hero-copy">
+                <span class="academic-badge">ACADEMIC YEAR 2026-27</span>
+                <h1>Student Registration</h1>
+                <p>Complete the form to enroll in the student directory. All fields marked with an asterisk are required.</p>
+            </div>
+            <a class="view-link" href="students.php">
+                <span>View Registered Students</span>
+                <span aria-hidden="true">&rarr;</span>
+            </a>
+        </header>
+
+        <section class="form-card" aria-labelledby="applicant-heading">
+            <h2 id="applicant-heading">Applicant Details</h2>
+            <form id="registrationForm" action="process.php" method="POST" novalidate>
+                <div class="form-grid">
+                    <div class="field">
+                        <label for="fullName">Full Name <span>*</span></label>
+                        <input type="text" id="fullName" name="fullName" maxlength="100" placeholder="Enter your full name">
+                        <small class="error" id="fullNameError"></small>
+                    </div>
+
+                    <div class="field">
+                        <label for="studentId">Student ID / USN <span>*</span></label>
+                        <input type="text" id="studentId" name="studentId" maxlength="30" placeholder="Enter student ID or USN">
+                        <small class="error" id="studentIdError"></small>
+                    </div>
+
+                    <div class="field">
+                        <label for="email">Email Address <span>*</span></label>
+                        <input type="email" id="email" name="email" maxlength="150" placeholder="student@example.com">
+                        <small class="error" id="emailError"></small>
+                    </div>
+
+                    <div class="field">
+                        <label for="phone">Phone Number <span>*</span></label>
+                        <input type="tel" id="phone" name="phone" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number">
+                        <small class="error" id="phoneError"></small>
+                    </div>
+
+                    <div class="field">
+                        <label for="department">Department <span>*</span></label>
+                        <select id="department" name="department">
+                            <option value="">Select department</option>
+                            <option value="Computer Science and Engineering (CSE)">Computer Science and Engineering (CSE)</option>
+                            <option value="Information Science and Engineering (ISE)">Information Science and Engineering (ISE)</option>
+                            <option value="Electronics and Communication Engineering (ECE)">Electronics and Communication Engineering (ECE)</option>
+                            <option value="Mechanical Engineering (ME)">Mechanical Engineering (ME)</option>
+                            <option value="Civil Engineering (CE)">Civil Engineering (CE)</option>
+                            <option value="Electrical and Electronics Engineering (EEE)">Electrical and Electronics Engineering (EEE)</option>
+                        </select>
+                        <small class="error" id="departmentError"></small>
+                    </div>
+
+                    <div class="field">
+                        <label for="semester">Semester <span>*</span></label>
+                        <select id="semester" name="semester">
+                            <option value="">Select semester</option>
+                            <option value="1st Semester">1st Semester</option>
+                            <option value="2nd Semester">2nd Semester</option>
+                            <option value="3rd Semester">3rd Semester</option>
+                            <option value="4th Semester">4th Semester</option>
+                            <option value="5th Semester">5th Semester</option>
+                            <option value="6th Semester">6th Semester</option>
+                            <option value="7th Semester">7th Semester</option>
+                            <option value="8th Semester">8th Semester</option>
+                        </select>
+                        <small class="error" id="semesterError"></small>
+                    </div>
+
+                    <fieldset class="field gender-field">
+                        <legend>Gender <span>*</span></legend>
+                        <div class="radio-row">
+                            <label class="radio-option"><input type="radio" name="gender" value="Male"> <span>Male</span></label>
+                            <label class="radio-option"><input type="radio" name="gender" value="Female"> <span>Female</span></label>
+                            <label class="radio-option"><input type="radio" name="gender" value="Other"> <span>Other</span></label>
+                        </div>
+                        <small class="error" id="genderError"></small>
+                    </fieldset>
+
+                    <div class="field address-field">
+                        <label for="address">Address <span>*</span></label>
+                        <textarea id="address" name="address" rows="4" maxlength="500" placeholder="Enter your complete address"></textarea>
+                        <small class="error" id="addressError"></small>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Submit Registration</button>
+                    <button type="reset" class="btn btn-secondary" id="clearButton">Clear</button>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
